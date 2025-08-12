@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zwartekat Blokhut Radio - Underground Music Station</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            border-bottom: 2px solid #ff6b35;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cat-icon {
+            width: 50px;
+            height: 50px;
+            background: #ff6b35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .station-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff6b35;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #cccccc;
+            margin-top: 5px;
+        }
+
+        .status {
+            background: #ff6b35;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.7; }
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .live-section {
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid #ff6b35;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .live-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            animation: rotate 6s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .live-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .live-section h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #ff6b35;
+        }
+
+        .live-player {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #444;
+        }
+
+        .stream-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            border: 2px solid #ff6b35;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stream-input::placeholder {
+            color: #888;
+        }
+
+        .play-button {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .play-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b35;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #ff6b35;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .feature-card p {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px 0;
+            border-top: 2px solid #ff6b35;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .skull {
+            font-size: 24px;
+            margin: 0 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .now-playing {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b35;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .live-section {
+                padding: 20px;
+            }
+            
+            .station-name {
+                font-size: 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        .audio-visualizer {
+            height: 60px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+            margin: 20px 0;
+            display: flex;
+            align-items: end;
+            justify-content: center;
+            gap: 3px;
+            padding: 10px;
+        }
+
+        .bar {
+            width: 4px;
+            background: linear-gradient(to top, #ff6b35, #f7931e);
+            border-radius: 2px;
+            animation: visualizer 1.5s ease-in-out infinite alternate;
+        }
+
+        .bar:nth-child(odd) {
+            animation-delay: 0.1s;
+        }
+
+        .bar:nth-child(even) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes visualizer {
+            0% { height: 5px; }
+            100% { height: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="cat-icon">🐱</div>
+                    <div>
+                        <div class="station-name">Zwartekat Blokhut Radio</div>
+                        <div class="tagline">Underground Music Station</div>
+                    </div>
+                </div>
+                <div class="status">🔴 LIVE ON AIR</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>Welkom bij de Zwartekat Blokhut</h1>
+                <p>Jouw underground muziekstation voor de echte muziekliefhebbers. Geen commerciële rommel, alleen pure muziekpassie vanuit onze geheime blokhut.</p>
+            </section>
+
+            <section class="live-section">
+                <div class="live-content">
+                    <h2>🎵 Live Luisteren</h2>
+                    <p>Klik op de play-knop hieronder om naar Zwartekat Blokhut Radio te luisteren!</p>
+                    
+                    <div class="live-player">
+                        <!-- Hoofdmelding over iframe blokkering -->
+                        <div style="background: rgba(0, 0, 0, 0.8); padding: 25px; border-radius: 10px; margin: 20px 0;">
+                            <h3 style="color: #ff6b35; margin-bottom: 15px; text-align: center;">🎵 Zwartekat Blokhut Radio - Live Luisteren</h3>
+                            
+                            <!-- Melding waarom iframe niet werkt -->
+                            <div style="background: rgba(255, 107, 53, 0.1); padding: 20px; border-radius: 10px; border: 2px solid #ff6b35; text-align: center; margin-bottom: 20px;">
+                                <div style="font-size: 48px; margin-bottom: 15px;">🔒</div>
+                                <h4 style="color: #ff6b35; margin-bottom: 10px;">Beveiligde Radio Stream</h4>
+                                <p style="color: #cccccc; margin-bottom: 20px;">
+                                    Voor jouw veiligheid blokkeert de radio provider het afspelen binnen andere websites. 
+                                    Dit is normaal en beschermt tegen misbruik.
+                                </p>
+                                
+                                <!-- Grote, duidelijke knop -->
+                                <button class="play-button" onclick="openRadioWindow()" style="font-size: 20px; padding: 20px 40px; margin: 10px; transform: scale(1.2);">
+                                    🎵 Open Zwartekat Radio
+                                </button>
+                                
+                                <p style="color: #888; font-size: 14px; margin-top: 15px;">
+                                    ↑ Opent in een nieuw venster dat je naast deze website kunt houden
+                                </p>
+                            </div>
+                            
+                            <!-- Handige tips -->
+                            <div style="background: rgba(0, 0, 0, 0.5); padding: 20px; border-radius: 8px; border: 1px solid #444;">
+                                <h4 style="color: #ff6b35; margin-bottom: 15px;">💡 Pro Tips voor de Beste Ervaring:</h4>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                                    <div style="color: #cccccc;">
+                                        🖥️ <strong>Desktop:</strong><br>
+                                        Plaats beide vensters naast elkaar
+                                    </div>
+                                    <div style="color: #cccccc;">
+                                        📱 <strong>Mobiel:</strong><br>
+                                        Schakel tussen de tabbladen
+                                    </div>
+                                    <div style="color: #cccccc;">
+                                        🎧 <strong>Geluid:</strong><br>
+                                        Regel volume in het radio venster
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Extra opties -->
+                            <div style="text-align: center; margin-top: 20px;">
+                                <button class="play-button" onclick="copyRadioLink()" style="margin: 5px;">
+                                    📋 Kopieer Radio Link
+                                </button>
+                                <button class="play-button" onclick="shareRadio()" style="margin: 5px;">
+                                    📤 Deel Met Vrienden
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Audio visualizer (voor de sfeer) -->
+                        <div class="audio-visualizer" style="display: flex;">
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                        </div>
+                        
+                        <!-- Status info -->
+                        <div id="radioStatus" style="text-align: center; margin-top: 15px; padding: 15px; background: rgba(255, 107, 53, 0.05); border-radius: 8px; border: 1px solid #444;">
+                            <p style="color: #cccccc;">
+                                🔴 <strong>Status:</strong> Klaar om te luisteren! Klik op de knop hierboven.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="now-playing">
+                        <strong>🎧 Nu draait:</strong> <span id="nowPlaying">Zwartekat Blokhut Radio - Underground Sounds</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📻</div>
+                    <h3>Underground Muziek</h3>
+                    <p>Ontdek nieuwe en onbekende artiesten die je nergens anders hoort. Wij draaien wat de mainstream radiostations niet durven.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🏴‍☠️</div>
+                    <h3>Piraten Attitude</h3>
+                    <p>Geen censuur, geen commerciële belangen. Gewoon pure muziekpassie vanuit onze geheime blokhut locatie.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎸</div>
+                    <h3>Echte Muziek</h3>
+                    <p>Van rock tot electronic, van folk tot metal - wij draaien alleen muziek waar passie en authenticiteit in zit.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>
+                    <span class="skull">💀</span>
+                    Zwartekat Blokhut Radio - Vanuit de schaduwen sinds 2024
+                    <span class="skull">💀</span>
+                </p>
+                <p style="margin-top: 10px; color: #888;">
+                    "Muziek heeft geen grenzen, wij ook niet"
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let nowPlayingElement = document.getElementById('nowPlaying');
+        let radioWindow = null;
+
+        function openRadioWindow() {
+            // Open in een handig formaat venster
+            radioWindow = window.open(
+                'https://zwartekatblokhut.radio12345.com/', 
+                'ZwartekatRadio',
+                'width=400,height=600,scrollbars=yes,resizable=yes,location=yes'
+            );
+            
+            // Update status
+            const status = document.getElementById('radioStatus');
+            status.innerHTML = '<p style="color: #00ff00;">🎵 <strong>Radio venster geopend!</strong> Schakel tussen de vensters om te navigeren.</p>';
+            
+            // Focus op het nieuwe venster
+            if (radioWindow) {
+                radioWindow.focus();
+            }
+        }
+
+        function copyRadioLink() {
+            navigator.clipboard.writeText('https://zwartekatblokhut.radio12345.com/').then(() => {
+                const status = document.getElementById('radioStatus');
+                status.innerHTML = '<p style="color: #00ff00;">📋 <strong>Link gekopieerd!</strong> Je kunt deze nu delen of in een nieuwe tab plakken.</p>';
+                
+                // Reset na 3 seconden
+                setTimeout(() => {
+                    status.innerHTML = '<p style="color: #cccccc;">🔴 <strong>Status:</strong> Klaar om te luisteren! Klik op de knop hierboven.</p>';
+                }, 3000);
+            }).catch(() => {
+                // Fallback voor oude browsers
+                const tempInput = document.createElement('input');
+                tempInput.value = 'https://zwartekatblokhut.radio12345.com/';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                
+                const status = document.getElementById('radioStatus');
+                status.innerHTML = '<p style="color: #00ff00;">📋 <strong>Link gekopieerd!</strong></p>';
+            });
+        }
+
+        function shareRadio() {
+            if (navigator.share) {
+                // Gebruik native share API (mobiel)
+                navigator.share({
+                    title: 'Zwartekat Blokhut Radio',
+                    text: 'Luister naar underground muziek op Zwartekat Blokhut Radio!',
+                    url: 'https://zwartekatblokhut.radio12345.com/'
+                });
+            } else {
+                // Fallback: kopieer link
+                copyRadioLink();
+            }
+        }
+
+        // Check of radio venster nog open is
+        setInterval(() => {
+            if (radioWindow && radioWindow.closed) {
+                const status = document.getElementById('radioStatus');
+                status.innerHTML = '<p style="color: #cccccc;">🔴 <strong>Status:</strong> Klaar om te luisteren! Klik op de knop hierboven.</p>';
+                radioWindow = null;
+            }
+        }, 2000);
+
+        function updateNowPlaying() {
+            const tracks = [
+                'Unknown Artist - Underground Anthem',
+                'Black Cat Collective - Midnight Sessions',
+                'Blokhut Beats - Deep Forest Sounds',
+                'Pirate Radio Mix - Volume 13',
+                'Shadow Musicians - Hidden Tracks',
+                'Zwartekat Special - Mystery Hour'
+            ];
+            
+            setInterval(() => {
+                if (!radioPlayer.paused && radioPlayer.src) {
+                    const randomTrack = tracks[Math.floor(Math.random() * tracks.length)];
+                    nowPlayingElement.textContent = randomTrack;
+                }
+            }, 30000); // Update elke 30 seconden
+        }
+
+        // Easter egg: Konami code voor speciale functie
+        let konamiCode = [];
+        const correctCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.keyCode);
+            if (konamiCode.length > correctCode.length) {
+                konamiCode.shift();
+            }
+            
+            if (konamiCode.join(',') === correctCode.join(',')) {
+                document.body.style.filter = 'hue-rotate(180deg)';
+                alert('🐱 Geheime zwarte kat modus geactiveerd! 🏴‍☠️');
+                setTimeout(() => {
+                    document.body.style.filter = '';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
